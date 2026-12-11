@@ -10,13 +10,44 @@ A personal portfolio exploring software engineering, thoughtful interfaces, and 
 
 [**Explore the website →**](https://kostassitaras.github.io/First_React_RobotWeb/)
 
-[About](#about-the-project) · [Features](#the-experience) · [Getting started](#getting-started) · [Development](#development-guide) · [Contact](#connect)
+[Preview](#website-preview) · [About](#about-the-project) · [Features](#the-experience) · [Getting started](#getting-started) · [Development](#development-guide) · [Contact](#connect)
 
-**React 19 · JavaScript · Vite 7 · Tailwind CSS 3 · React Router 7**
+<p>
+  <img src="docs/badges/react.svg" alt="React 19" height="30">
+  <img src="docs/badges/javascript.svg" alt="JavaScript ES modules" height="30">
+  <img src="docs/badges/vite.svg" alt="Vite 7" height="30">
+  <img src="docs/badges/tailwind.svg" alt="Tailwind CSS 3" height="30">
+</p>
+<p>
+  <img src="docs/badges/router.svg" alt="React Router 7" height="30">
+  <img src="docs/badges/animejs.svg" alt="Anime.js 4" height="30">
+  <img src="docs/badges/pages.svg" alt="Hosted on GitHub Pages" height="30">
+</p>
 
 </div>
 
 ---
+
+## Website preview
+
+A look at the **published portfolio** — captured from the live website, rather than development mockups. Open the screenshots to view them at full size.
+
+### First impressions
+
+[![KCODE homepage with introduction, technical skills, and links to projects and contact](docs/screenshots/home.jpg)](https://kostassitaras.github.io/First_React_RobotWeb/)
+
+<table>
+  <tr>
+    <th width="50%">Selected work</th>
+    <th width="50%">Let's connect</th>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/projects.jpg"><img src="docs/screenshots/projects.jpg" alt="Projects page introducing the portfolio case studies" width="100%"></a></td>
+    <td><a href="docs/screenshots/contact.jpg"><img src="docs/screenshots/contact.jpg" alt="Contact page with email, LinkedIn, and GitHub links" width="100%"></a></td>
+  </tr>
+</table>
+
+**[Experience the live website →](https://kostassitaras.github.io/First_React_RobotWeb/)**
 
 ## About the project
 
