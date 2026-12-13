@@ -1,4 +1,3 @@
-import useChapterSnap from '../useChapterSnap';
 import '../story-motion.css';
 
 export function Chapter({ children, label }) {
@@ -10,6 +9,5 @@ export function Chapter({ children, label }) {
 }
 
 export default function ChapterPage({ children }) {
-  useChapterSnap();
   return <div className="page-shell chapter-page">{children}</div>;
 }

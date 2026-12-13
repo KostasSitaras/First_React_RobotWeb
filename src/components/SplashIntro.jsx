@@ -31,7 +31,7 @@ export default function SplashIntro({ children }) {
     document.body.style.overflow = 'hidden';
 
     const minimumDuration = new Promise((resolve) => {
-      minimumTimer = window.setTimeout(resolve, reducedMotion ? 0 : 1700);
+      minimumTimer = window.setTimeout(resolve, reducedMotion ? 0 : 1000);
     });
     const pageLoaded = new Promise((resolve) => {
       handleLoad = resolve;
@@ -40,9 +40,9 @@ export default function SplashIntro({ children }) {
     });
     // A stalled external resource must never trap visitors behind the intro.
     const maximumDuration = new Promise((resolve) => {
-      maximumTimer = window.setTimeout(resolve, 6000);
+      maximumTimer = window.setTimeout(resolve, 4500);
     });
-    const resourcesReady = Promise.all([pageLoaded, document.fonts?.ready]);
+    const resourcesReady = reducedMotion ? Promise.resolve() : Promise.all([pageLoaded, document.fonts?.ready]);
 
     Promise.all([minimumDuration, Promise.race([resourcesReady, maximumDuration])]).then(() => {
       if (cancelled) return;
@@ -50,7 +50,7 @@ export default function SplashIntro({ children }) {
       exitTimer = window.setTimeout(() => {
         if (cancelled) return;
         setPhase('done');
-      }, reducedMotion ? 0 : 600);
+      }, reducedMotion ? 0 : 500);
     });
 
     return () => {
@@ -70,8 +70,10 @@ export default function SplashIntro({ children }) {
       {active && (
         <div id="kcode-splash" className="splash-intro" role="status" aria-label="Loading KCODE.">
           <div className="splash-intro__wordmark" aria-hidden="true">
-            <span className="splash-intro__initial">K</span>
-            <span className="splash-intro__rest">CODE<span className="splash-intro__dot">.</span></span>
+            {'KCODE'.split('').map((letter, index) => (
+              <span className="splash-intro__letter" style={{ '--letter-index': index }} key={index}>{letter}</span>
+            ))}
+            <span className="splash-intro__letter splash-intro__dot" style={{ '--letter-index': 5 }}>.</span>
           </div>
         </div>
       )}

@@ -7,7 +7,7 @@ const SOCIAL_IMAGE = 'https://github.com/KostasSitaras.png?size=1200';
 const defaultMeta = {
   title: 'Konstantinos Sitaras | Junior Software Engineer',
   description:
-    'Portfolio of Konstantinos Sitaras, a Junior Software Engineer and Full-Stack Developer based in Thessaloniki, Greece. Explore projects, skills, certifications and contact details.',
+    'Konstantinos Sitaras (Κωνσταντίνος Σιτάρας), Junior Software Engineer in Thessaloniki, Greece. Explore React projects, Node.js APIs, technical skills and contact details.',
 };
 
 const routeMeta = {
@@ -64,6 +64,7 @@ const SEO = () => {
     };
 
     document.title = meta.title;
+    setMeta('meta[name="robots"]', 'content', routeMeta[location.pathname] ? 'index, follow' : 'noindex, follow');
     setMeta('meta[name="description"]', 'content', meta.description);
     setMeta('meta[property="og:title"]', 'content', meta.title);
     setMeta('meta[property="og:description"]', 'content', meta.description);

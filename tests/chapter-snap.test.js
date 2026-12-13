@@ -4,6 +4,12 @@ import { getChapterSnapTarget } from '../src/chapterSnapTarget.js';
 
 const ranges = [0, 700, 1400].map((top) => ({ top, bottom: top }));
 
+test('one wheel tick across a nearby boundary does not skip another chapter', () => {
+  const chapters = [0, 800, 1600, 1660].map((top) => ({ top, bottom: top }));
+  assert.equal(getChapterSnapTarget(chapters, 1580, 1660, -1, 800), 1600);
+  assert.equal(getChapterSnapTarget(chapters, 850, 0, 1, 800), 800);
+});
+
 test('a short deliberate scroll advances in either direction', () => {
   assert.equal(getChapterSnapTarget(ranges, 50, 0, 1, 700), 700);
   assert.equal(getChapterSnapTarget(ranges, 650, 700, -1, 700), 0);

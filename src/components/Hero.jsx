@@ -1,92 +1,21 @@
 import { Link } from 'react-router-dom';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import './editorial-home.css';
 
-const technologies = ['React', 'Node.js', 'JavaScript', 'MySQL', 'Git', 'Linux'];
-
-const Hero = () => {
+export default function Hero() {
   return (
-    <section className="story-hero site-gutter relative flex w-full items-center overflow-hidden">
-      <div className="story-hero-grid w-full">
-        <div data-reveal="up" className="relative z-10 max-w-[980px]">
-          <div className="story-hero-status mb-8 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.05] px-3 py-1.5 text-xs font-medium text-emerald-200 sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-              Available for junior opportunities
-            </div>
-            <span className="text-xs uppercase tracking-[0.22em] text-gray-600 sm:text-sm">
-              Thessaloniki · Greece
-            </span>
-          </div>
-
-          <p className="story-hero-name mb-4 text-sm font-medium uppercase tracking-[0.22em] text-orange-200 sm:text-base">
-            Konstantinos Sitaras · Junior Software Engineer
-          </p>
-
-          <h1 className="story-hero-title">
-            From working
-            <span className="block text-gray-500">with people</span>
-            <span className="block">to building</span>
-            <span className="block text-orange-200">for people.</span>
-          </h1>
-
-          <p className="story-hero-description mt-7 max-w-3xl text-base leading-7 text-gray-400 sm:text-lg sm:leading-8">
-            I am an Applied Informatics graduate who enjoys turning real problems into clear,
-            practical software. My background taught me how to understand people first;
-            software gave me the tools to build for them.
-          </p>
-
-          <div className="story-hero-actions mt-7 grid gap-3 sm:mt-9 sm:flex sm:flex-wrap">
-            <Link
-              to="/projects"
-              className="micro-button rounded-full bg-white px-6 py-3 text-sm font-medium text-black hover:bg-orange-200 sm:text-base"
-            >
-              Explore my work
-            </Link>
-            <Link
-              to="/contact"
-              className="micro-button rounded-full border border-white/20 px-6 py-3 text-sm font-medium hover:border-white/40 hover:bg-white/5 sm:text-base"
-            >
-              Start a conversation
-            </Link>
-          </div>
-
-          <div className="story-hero-technologies mt-9 flex flex-wrap items-center gap-2">
-            {technologies.map((technology) => (
-              <span key={technology} className="skill-chip">
-                {technology}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <aside data-reveal="left" className="story-hero-side delay-2">
-          <div className="story-hero-side-top">
-            <span>Current chapter</span>
-            <span>2026</span>
-          </div>
-          <p className="story-hero-side-title">Graduate. Building. Looking for the first professional chapter.</p>
-          <p className="story-hero-side-copy">
-            B.Sc. in Applied Informatics · University of Macedonia
-          </p>
-          <div className="story-hero-side-rule" />
-          <div className="story-hero-side-bottom">
-            <div>
-              <span>Focus</span>
-              <p>React interfaces · REST APIs · SQL databases</p>
-            </div>
-            <div>
-              <span>Mindset</span>
-              <p>Useful software · clear thinking · continuous improvement</p>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div className="story-scroll-cue" aria-hidden="true">
-        <span>Scroll to begin</span>
-        <span className="story-scroll-line" />
-      </div>
+    <section className="story-hero editorial-hero" aria-labelledby="hero-name">
+      <div className="editorial-topline"><span>Independent mind. Human perspective.</span><span>Thessaloniki, GR — 40°38′N</span></div>
+      <h1 id="hero-name" className="editorial-headline"><span>CODE WITH</span><span>CHARACTER.</span></h1>
+      <div className="editorial-note"><span>THE PERSON BEHIND THE PIXELS</span><p>I’m Konstantinos Sitaras. I turn curiosity into useful software — with a little character and a lot of care.</p></div>
+      <div className="editorial-signature" aria-hidden="true">a human touch.</div>
+      <Link to="/about" className="editorial-card" aria-label="Meet Konstantinos Sitaras — about me">
+        <div className="editorial-card-top"><span>KCODE / MEET THE PERSON</span><ArrowUpRight size={22} aria-hidden="true" /></div>
+        <span className="editorial-monogram" aria-hidden="true">K<span>S</span></span>
+        <div className="editorial-card-bottom"><span>KONSTANTINOS<br />SITARAS</span><span>SOFTWARE<br />ENGINEER</span></div>
+      </Link>
+      <Link to="/#contact" className="editorial-seal" aria-label="Get in touch — open to junior opportunities"><ArrowUpRight size={25} aria-hidden="true" /><span>OPEN TO<br />WHAT’S NEXT</span></Link>
+      <div className="editorial-footer"><p>GOOD PEOPLE.<br />THOUGHTFUL SOFTWARE.</p><Link to="/#work">Explore selected work <ArrowDownRight size={23} aria-hidden="true" /></Link><span>PORTFOLIO / VOL. 01<br />REACT · JAVASCRIPT · NODE.JS</span></div>
     </section>
   );
-};
-
-export default Hero;
+}

@@ -1,4 +1,6 @@
 import ChapterPage, { Chapter } from '../ChapterPage';
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 const projects = [
   {
@@ -79,6 +81,15 @@ const ProjectVisual = ({ type }) => {
 };
 
 const Projects = () => {
+  const [searchParams] = useSearchParams();
+  const selectedProject = searchParams.get('project');
+  useEffect(() => {
+    if (!['1', '2'].includes(selectedProject)) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(`project-${selectedProject}`)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selectedProject]);
   return (
     <ChapterPage>
       <Chapter label="Projects — introduction">
@@ -98,7 +109,7 @@ const Projects = () => {
 
       <div>
         {projects.map((project, index) => (
-          <article key={project.title}>
+          <article key={project.title} id={`project-${index + 1}`}>
             <Chapter label={`${project.title} — overview`}>
             <div data-reveal="up" className={`grid gap-8 lg:grid-cols-[90px_minmax(0,1fr)] lg:gap-10 delay-${Math.min(index + 1, 4)}`}>
               <div className="flex items-start justify-between gap-4 lg:block">

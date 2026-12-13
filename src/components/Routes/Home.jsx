@@ -1,323 +1,152 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight, Briefcase, Check, Code2, Copy, Mail, MessageSquare } from 'lucide-react';
 import Hero from '../Hero';
-import useChapterSnap from '../../useChapterSnap';
+import useHomeMotion from '../../useHomeMotion';
 import '../../story-motion.css';
+import './landing.css';
 
-const principles = [
+const projects = [
   {
     number: '01',
-    title: 'Useful over flashy',
-    text: 'A feature matters when it makes something clearer, faster or easier for the person using it.',
+    title: 'KCODE. Portfolio',
+    category: 'Personal website',
+    status: 'Live',
+    description: 'My portfolio doubles as a place to explore how accessible navigation, expressive typography and thoughtful interactions can work together.',
+    stack: 'React / Vite / JavaScript',
+    repository: 'https://github.com/KostasSitaras/First_React_RobotWeb',
   },
   {
     number: '02',
-    title: 'Clarity in the details',
-    text: 'Readable interfaces, understandable code and thoughtful structure make products easier to trust and maintain.',
-  },
-  {
-    number: '03',
-    title: 'Build, test, improve',
-    text: 'I prefer shipping a solid version, learning from it and improving deliberately instead of chasing perfection.',
-  },
-  {
-    number: '04',
-    title: 'Keep learning',
-    text: 'Software changes quickly. Curiosity, feedback and continuous learning are part of the job, not extras.',
+    title: 'Property Management',
+    category: 'Full-stack application',
+    status: 'In development',
+    description: 'A workspace for short-term rental operators to manage listings, reservations, guests and availability in one place.',
+    stack: 'React / Node.js / MySQL',
   },
 ];
 
-const Home = () => {
-  useChapterSnap();
+function ProjectVisual({ number }) {
+  if (number === '01') {
+    return (
+      <div className="landing-preview landing-preview-portfolio" data-reveal="up" aria-hidden="true">
+        <span className="landing-preview-wordmark">K<span>.</span></span>
+        <span className="landing-preview-caption">KCODE. / PORTFOLIO</span>
+      </div>
+    );
+  }
 
   return (
-    <>
-      <div className="story-chapter story-intro">
+    <div className="landing-preview landing-preview-property" data-reveal="up" aria-hidden="true">
+      <div className="landing-calendar">
+        <div className="landing-calendar-title"><span>Reservations</span><span>01 / 07</span></div>
+        <div className="landing-calendar-grid">
+          {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => <span key={index}>{day}</span>)}
+          {Array.from({ length: 21 }, (_, index) => <span key={index}>{index + 1}</span>)}
+          <i /><i /><i />
+        </div>
+      </div>
+      <span className="landing-preview-caption">PROPERTY MANAGEMENT / CONCEPT</span>
+    </div>
+  );
+}
+
+export default function Home() {
+  const motionRoot = useHomeMotion();
+  const [copyStatus, setCopyStatus] = useState('');
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('kostassitaras1@gmail.com');
+      setCopyStatus('Email copied. Ready to paste.');
+    } catch {
+      setCopyStatus('Could not copy. You can use the email link instead.');
+    }
+  };
+  const cvPath = `${import.meta.env.BASE_URL}Sitaras_Konstantinos_Junior_Software_Engineer_CV.pdf`;
+
+  return (
+    <div ref={motionRoot} className="landing landing-editorial">
+      <div id="home" className="story-intro" tabIndex={-1}>
         <Hero />
       </div>
 
-      <section className="story-section story-section-bordered story-chapter" aria-labelledby="origin-title">
-        <div className="story-grid">
-          <div data-reveal="up" className="story-chapter-heading">
-            <p className="story-kicker">01 / Origin</p>
-            <p className="story-ghost-word" aria-hidden="true">PEOPLE</p>
-            <h2 id="origin-title" className="story-display">
-              Before code,
-              <span className="block text-gray-500">there were people.</span>
-            </h2>
+      <section id="work" className="landing-band landing-work" aria-labelledby="work-heading" tabIndex={-1}>
+        <div className="landing-inner">
+          <div className="landing-section-head">
+            <div>
+              <p className="landing-kicker">01 / Portfolio</p>
+              <h2 id="work-heading">Selected work<span>.</span></h2>
+            </div>
+            <p>From a personal site to software for everyday operations.</p>
           </div>
 
-          <div data-reveal="up" className="story-copy-column delay-1">
-            <p className="story-lead">
-              Four years in customer-facing work taught me something I still use every day:
-              understand the person before trying to solve the problem.
-            </p>
-            <p className="story-body">
-              Working in fast-paced environments built my communication, adaptability and
-              responsibility. When I moved deeper into software, that mindset came with me.
-              The tools changed. The goal did not: make something that genuinely helps.
-            </p>
-
-            <div className="story-facts" aria-label="Background highlights">
-              <div className="story-fact">
-                <span className="story-fact-value">4 years</span>
-                <span className="story-fact-label">Customer-facing experience</span>
-              </div>
-              <div className="story-fact">
-                <span className="story-fact-value">B.Sc.</span>
-                <span className="story-fact-label">Applied Informatics</span>
-              </div>
-              <div className="story-fact">
-                <span className="story-fact-value">Thessaloniki</span>
-                <span className="story-fact-label">Based in Greece</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="story-section story-section-bordered story-chapter" aria-labelledby="transition-title">
-        <div className="story-grid">
-          <div data-reveal="up" className="story-chapter-heading">
-            <p className="story-kicker">02 / Transition</p>
-            <p className="story-ghost-word" aria-hidden="true">LEARN</p>
-            <h2 id="transition-title" className="story-display">
-              Then I learned to turn
-              <span className="block text-orange-200">problems into systems.</span>
-            </h2>
-          </div>
-
-          <div className="story-copy-column">
-            <div data-reveal="up" className="story-milestone">
-              <div className="story-milestone-topline">
-                <span>2021 — 2026</span>
-                <span>University of Macedonia</span>
-              </div>
-              <h3>B.Sc. in Applied Informatics</h3>
-              <p>
-                My degree gave me the foundation to move from curiosity to structured problem
-                solving: programming, databases, software concepts and the discipline of learning
-                technical subjects deeply enough to build with them.
-              </p>
-            </div>
-
-            <div data-reveal="up" className="story-milestone delay-1">
-              <div className="story-milestone-topline">
-                <span>2025 — 2026</span>
-                <span>Beyond the curriculum</span>
-              </div>
-              <h3>Introduction to Artificial Intelligence</h3>
-              <p>
-                Completed the Founderz · YMCA Introduction to Artificial Intelligence program, 
-                gaining a structured introduction to AI fundamentals, 
-                practical applications and the ways artificial intelligence 
-                can be used to support real-world problem solving.
-              </p>
-            </div>
-
-            <div data-reveal="up" className="pt-2 delay-2">
-              <p className="mb-4 text-xs font-medium uppercase tracking-[0.22em] text-gray-500">
-                Tools I Understood and Built With During My Studies
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {['Gemini', 'Google Colab', 'ChatGPT', 'Git'].map((item) => (
-                  <span key={item} className="skill-chip">{item}</span>
-                ))}
-              </div>
-               <br /> 
-            </div>
-            
-
-            <div data-reveal="up" className="story-milestone delay-1">
-              <div className="story-milestone-topline">
-                <span>2025 — 2026</span>
-                <span>Beyond the curriculum</span>
-              </div>
-              <h3>Built with AI</h3>
-              <p>
-                Participated in Google’s Built with AI program, 
-                working with Google Gemini and Google Colab to explore 
-                generative AI workflows, prompt engineering and the development 
-                of practical AI-powered solutions in a cloud-based environment.
-              </p>
-            </div>
-
-            <div data-reveal="up" className="pt-2 delay-2">
-              <p className="mb-4 text-xs font-medium uppercase tracking-[0.22em] text-gray-500">
-                Tools I build with today
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {['React', 'JavaScript', 'Node.js', 'Express.js', 'MySQL', 'Git', 'Linux'].map((item) => (
-                  <span key={item} className="skill-chip">{item}</span>
-                ))}
-              </div>
-              <Link className="story-text-link mt-6" to="/about">
-                Read the longer story <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="story-section story-section-bordered story-chapter" aria-labelledby="building-title">
-        <div data-reveal="up" className="mb-12 max-w-5xl lg:mb-16">
-          <p className="story-kicker">03 / Building</p>
-          <h2 id="building-title" className="story-display max-w-5xl">
-            Ideas become useful
-            <span className="block text-gray-500">when they ship.</span>
-          </h2>
-          <p className="story-lead mt-7 max-w-3xl">
-            Projects are where everything connects: interface decisions, application logic,
-            data, deployment and the small details that only appear once something becomes real.
-          </p>
-        </div>
-
-        <div className="story-project-list">
-          <article data-reveal="up" className="story-project">
-            <div className="story-project-meta">
-              <span>01</span>
-              <span className="story-status story-status-live">Live</span>
-            </div>
-
-            <div className="story-project-content">
-              <p className="story-project-label">Developer Portfolio</p>
-              <h3>A portfolio treated like a product, not a template.</h3>
-              <p>
-                Built with React, Vite and Tailwind CSS, then improved around responsiveness,
-                accessibility, SEO, analytics consent, routing and GitHub Pages deployment.
-                The site you are viewing is also the project I keep refining.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {['React', 'Vite', 'Tailwind CSS', 'SEO', 'GitHub Pages'].map((item) => (
-                  <span key={item} className="skill-chip">{item}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="story-project-visual" aria-hidden="true">
-              <div className="story-browser-bar">
-                <span /><span /><span />
-                <div className="story-browser-address">kostassitaras / portfolio</div>
-              </div>
-              <div className="story-browser-body">
-                <p className="story-mini-kicker">KCODE.</p>
-                <p className="story-mini-title">Build something useful.</p>
-                <div className="story-code-lines">
-                  <span className="w-[88%]" />
-                  <span className="w-[68%]" />
-                  <span className="w-[76%]" />
+          <div className="landing-projects">
+            {projects.map((project) => (
+              <article className="landing-project" key={project.number}>
+                <Link to={`/projects?project=${Number(project.number)}`} className="landing-preview-link" aria-label={`Open project: ${project.title}`}>
+                  <ProjectVisual number={project.number} />
+                  <span className="landing-preview-action" aria-hidden="true">View case study <ArrowUpRight size={18} /></span>
+                </Link>
+                <div className="landing-project-meta">
+                  <span>{project.category}</span>
+                  <span>{project.status}</span>
                 </div>
-              </div>
-            </div>
-          </article>
-
-          <article data-reveal="up" className="story-project delay-1">
-            <div className="story-project-meta">
-              <span>02</span>
-              <span className="story-status">In development</span>
-            </div>
-
-            <div className="story-project-content">
-              <p className="story-project-label">Airbnb Property Management</p>
-              <h3>Turning a real operational problem into one system.</h3>
-              <p>
-                A full-stack property management platform designed to bring listings,
-                reservations, guests and availability into a single workflow. The project is
-                helping me go deeper into API design, data modelling and full-stack application structure.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {['React', 'Node.js', 'Express.js', 'MySQL', 'REST API'].map((item) => (
-                  <span key={item} className="skill-chip">{item}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="story-project-visual story-dashboard" aria-hidden="true">
-              <div className="story-dashboard-sidebar">
-                <span className="story-dashboard-logo" />
-                <span /><span /><span /><span />
-              </div>
-              <div className="story-dashboard-main">
-                <div className="story-dashboard-heading" />
-                <div className="story-dashboard-cards">
-                  <span /><span /><span />
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="landing-project-stack">{project.stack}</div>
+                <div className="landing-links">
+                  <Link to={`/projects?project=${Number(project.number)}`} className="landing-link" aria-label={`View case study: ${project.title}`}>
+                    Case study <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                  {project.repository && <a href={project.repository} className="landing-link" target="_blank" rel="noreferrer">Source code <ArrowUpRight size={16} aria-hidden="true" /></a>}
                 </div>
-                <div className="story-dashboard-table">
-                  <span /><span /><span /><span />
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div data-reveal="up" className="mt-10 flex justify-end">
-          <Link className="story-text-link" to="/projects">
-            Explore the projects in detail <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </section>
-
-      <section className="story-section story-section-bordered story-chapter" aria-labelledby="approach-title">
-        <div className="story-grid">
-          <div data-reveal="up" className="story-chapter-heading">
-            <p className="story-kicker">04 / Approach</p>
-            <p className="story-ghost-word" aria-hidden="true">WHY</p>
-            <h2 id="approach-title" className="story-display">
-              The way I want
-              <span className="block text-gray-500">to build.</span>
-            </h2>
-          </div>
-
-          <div className="story-principles">
-            {principles.map((principle, index) => (
-              <article
-                key={principle.number}
-                data-reveal="up"
-                className={`story-principle delay-${Math.min(index + 1, 4)}`}
-              >
-                <span>{principle.number}</span>
-                <h3>{principle.title}</h3>
-                <p>{principle.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="story-section story-chapter story-outro" aria-labelledby="next-title">
-        <div data-reveal="up" className="story-finale">
-          <p className="story-kicker">05 / Next</p>
-          <p className="story-ghost-word story-ghost-word-finale" aria-hidden="true">NEXT</p>
-          <h2 id="next-title" className="story-display story-display-finale">
-            Still building.
-          </h2>
-          <p className="story-lead mx-auto mt-7 max-w-3xl text-center">
-            Completing my degree was a milestone, not a finish line. I am looking for the
-            first professional environment where I can contribute, learn from experienced
-            engineers and keep turning real problems into useful software.
-          </p>
-
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/contact"
-              className="micro-button rounded-full bg-white px-6 py-3 text-sm font-medium text-black hover:bg-orange-200 sm:text-base"
-            >
-              Start a conversation
-            </Link>
-            <Link
-              to="/about"
-              className="micro-button rounded-full border border-white/20 px-6 py-3 text-sm font-medium hover:border-white/40 hover:bg-white/5 sm:text-base"
-            >
-              More about me
-            </Link>
+      <section id="about" className="landing-band landing-about" aria-labelledby="about-heading" tabIndex={-1}>
+        <div className="landing-inner landing-about-grid">
+          <div>
+            <p className="landing-kicker">02 / Background</p>
+            <h2 id="about-heading">People first.<br /><em>Then the code.</em></h2>
           </div>
-
-          <p className="mt-8 text-center text-xs uppercase tracking-[0.22em] text-gray-600 sm:text-sm">
-            Available for junior software engineering opportunities
-          </p>
+          <div className="landing-about-copy">
+            <p>I'm Konstantinos Sitaras (<span lang="el">Κωνσταντίνος Σιτάρας</span>), a junior software engineer based in Thessaloniki, Greece. Four years of customer-facing work taught me to listen closely before trying to solve a problem.</p>
+            <p>Studying Applied Informatics at the University of Macedonia gave me the tools to put that into practice. Today I build interfaces with React and explore how APIs and relational databases support them.</p>
+            <dl className="landing-facts">
+              <div><dt>Education</dt><dd>B.Sc. Applied Informatics</dd></div>
+              <div><dt>Experience</dt><dd>4 years working with customers</dd></div>
+              <div><dt>Toolbox</dt><dd>React, Node.js, MySQL, Git</dd></div>
+            </dl>
+            <div className="landing-links">
+              <Link className="landing-link" to="/about">More about me <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <a className="landing-link" href={cvPath} download>Download CV <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </div>
+          </div>
         </div>
       </section>
-    </>
-  );
-};
 
-export default Home;
+      <section id="contact" className="landing-band landing-contact" aria-labelledby="contact-heading" tabIndex={-1}>
+        <div className="landing-inner landing-contact-grid">
+          <div>
+            <p className="landing-kicker">03 / Get in touch</p>
+            <h2 id="contact-heading">Let&apos;s build<br /><em>something useful.</em></h2>
+            <p>Open to junior software engineering roles in Thessaloniki or remotely. I&apos;d be glad to hear about your team and what you&apos;re building.</p>
+          </div>
+          <div className="landing-contact-links">
+            <div className="landing-email-row">
+              <a href="mailto:kostassitaras1@gmail.com"><Mail size={18} aria-hidden="true" /><span>Email me<small>kostassitaras1@gmail.com</small></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+              <button type="button" className="landing-copy-email" onClick={copyEmail} aria-label="Copy email address" title="Copy email address">{copyStatus.startsWith('Email copied') ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}</button>
+            </div>
+            <p className="landing-copy-status" role="status">{copyStatus}</p>
+            <Link to="/contact"><MessageSquare size={18} aria-hidden="true" /><span>Contact form</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <a href="https://www.linkedin.com/in/konstantinos-sitaras-731407253/" target="_blank" rel="noreferrer"><Briefcase size={18} aria-hidden="true" /><span>LinkedIn</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+            <a href="https://github.com/KostasSitaras" target="_blank" rel="noreferrer"><Code2 size={18} aria-hidden="true" /><span>GitHub</span><ArrowUpRight size={18} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

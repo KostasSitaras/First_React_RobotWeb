@@ -2,71 +2,43 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000;
-  color: #fff;
-  transition: opacity 600ms ease, visibility 600ms;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #eee7db;
+  color: #24231f;
+  transition: opacity 500ms ease, visibility 500ms;
 }
 
 .splash-intro__wordmark {
   display: flex;
   align-items: baseline;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0.08em;
-  transition: opacity 420ms ease;
-}
-
-.splash-intro__initial {
-  animation: splash-initial 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.splash-intro__rest {
-  display: inline-block;
   overflow: hidden;
-  white-space: nowrap;
-  max-width: 0;
-  animation: splash-rest 750ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+  padding: .08em .06em .12em;
+  font-family: Impact, 'Arial Narrow', 'Franklin Gothic Condensed', sans-serif;
+  font-size: clamp(5rem, 20vw, 14rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.055em;
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1), opacity 400ms ease;
 }
 
-.splash-intro__dot {
-  color: #fed7aa;
+.splash-intro__letter {
+  display: inline-block;
+  animation: splash-letter 500ms cubic-bezier(.22,1,.36,1) calc(var(--letter-index) * 90ms) both;
 }
 
-.splash-intro.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-}
+.splash-intro__dot { color: #a54130; }
+.splash-intro.is-leaving { opacity: 0; visibility: hidden; }
+.splash-intro.is-leaving .splash-intro__wordmark { opacity: 0; transform: translateY(-12px); }
 
-.splash-intro.is-leaving .splash-intro__wordmark {
-  opacity: 0;
-}
-
-@keyframes splash-initial {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes splash-rest {
-  from { max-width: 0; opacity: 0; }
-  to { max-width: 4em; opacity: 1; }
+@keyframes splash-letter {
+  from { opacity: 0; transform: translateY(105%); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-intro,
-  .splash-intro__wordmark {
-    transition: none;
-  }
-
-  .splash-intro__initial,
-  .splash-intro__rest {
-    animation: none;
-  }
-
-  .splash-intro__rest {
-    max-width: 4em;
-  }
+  .splash-intro, .splash-intro__wordmark { transition: none; }
+  .splash-intro__letter { animation: none; }
+  .splash-intro.is-leaving .splash-intro__wordmark { transform: none; }
 }

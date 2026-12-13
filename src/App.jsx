@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -6,6 +6,8 @@ import AnalyticsConsent from './components/AnalyticsConsent';
 import SEO from './components/SEO';
 import Home from './components/Routes/Home';
 import usePageReveal from './usePageReveal';
+import useChapterSnap from './useChapterSnap';
+import './portfolio-theme.css';
 
 const About = lazy(() => import('./components/Routes/About'));
 const Projects = lazy(() => import('./components/Routes/Projects'));
@@ -25,9 +27,43 @@ export default function App() {
   const location = useLocation();
 
   usePageReveal(location.pathname);
+  useChapterSnap(location.pathname);
+
+  useEffect(() => {
+    if (location.pathname !== '/') return;
+    const anchor = location.hash.slice(1) || 'home';
+    if (!['home', 'work', 'about', 'contact'].includes(anchor)) return;
+    const target = document.getElementById(anchor);
+    if (!target || (location.key === 'default' && !location.hash)) return;
+
+    let frame = 0;
+    const scrollToSection = () => {
+      frame = requestAnimationFrame(() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({
+          block: 'start',
+          behavior: reduce || location.key === 'default' ? 'instant' : 'smooth',
+        });
+        target.focus({ preventScroll: true });
+      });
+    };
+    const intro = target.closest('[inert]');
+    const observer = intro ? new MutationObserver(() => {
+      if (intro.hasAttribute('inert')) return;
+      observer.disconnect();
+      scrollToSection();
+    }) : null;
+    if (intro) observer.observe(intro, { attributes: true, attributeFilter: ['inert'] });
+    else scrollToSection();
+
+    return () => {
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [location.hash, location.key, location.pathname]);
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip">
+    <div className="portfolio-shell relative flex min-h-screen flex-col overflow-x-clip">
       <SEO />
       <a className="skip-link" href="#main-content" onClick={(event) => {
         event.preventDefault();

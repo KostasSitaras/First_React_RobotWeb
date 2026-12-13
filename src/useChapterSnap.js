@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { getChapterSnapTarget } from './chapterSnapTarget';
 
-export default function useChapterSnap() {
+export default function useChapterSnap(pathname) {
   useEffect(() => {
+    if (!['/', '/about', '/projects', '/contact'].includes(pathname)) return;
     const root = document.documentElement;
     const header = document.querySelector('header');
     const updateHeaderHeight = () => {
@@ -10,6 +11,8 @@ export default function useChapterSnap() {
     };
     updateHeaderHeight();
     root.classList.add('story-motion-enabled');
+    root.dataset.scrollController = 'chapter';
+    root.dataset.scrollRoute = pathname;
     const headerObserver = new ResizeObserver(updateHeaderHeight);
     if (header) headerObserver.observe(header);
 
@@ -37,7 +40,8 @@ export default function useChapterSnap() {
       const viewport = window.innerHeight - headerHeight;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const clamp = (value) => Math.max(0, Math.min(maxScroll, value));
-      const ranges = Array.from(document.querySelectorAll('.story-chapter')).map((chapter) => {
+      const chapterSelector = pathname === '/' ? '.landing > [tabindex="-1"]' : '.story-chapter';
+      const ranges = Array.from(document.querySelectorAll(chapterSelector)).map((chapter) => {
         const rect = chapter.getBoundingClientRect();
         const top = clamp(start + rect.top - headerHeight);
         const bottom = clamp(start + rect.bottom - window.innerHeight);
@@ -48,12 +52,12 @@ export default function useChapterSnap() {
       const distance = target - start;
       if (Math.abs(distance) < 2) return;
 
-      const duration = 1100;
+      const duration = Math.min(850, Math.max(420, Math.abs(distance) * 0.9));
       const startedAt = performance.now();
       const animate = (now) => {
         const progress = Math.min(1, (now - startedAt) / duration);
-        // Start promptly, then decelerate into a long, soft landing.
-        const eased = 1 - (1 - progress) ** 4;
+        // Ease in and out so the transition has no abrupt initial jump.
+        const eased = (1 - Math.cos(Math.PI * progress)) / 2;
         window.scrollTo({ top: start + distance * eased, behavior: 'instant' });
         if (progress < 1) frame = window.requestAnimationFrame(animate);
       };
@@ -79,8 +83,8 @@ export default function useChapterSnap() {
         return;
       }
       if (!userScrolling) {
-        gestureStart = window.scrollY;
-        lastPosition = window.scrollY;
+        // Passive wheel/touch handlers can run after the browser has already moved.
+        gestureStart = lastPosition;
         direction = 0;
       }
       userScrolling = true;
@@ -131,9 +135,11 @@ export default function useChapterSnap() {
       cancel();
       headerObserver.disconnect();
       root.classList.remove('story-motion-enabled');
+      delete root.dataset.scrollController;
+      delete root.dataset.scrollRoute;
       root.style.removeProperty('--story-header-height');
       listeners.forEach(([type, listener]) => window.removeEventListener(type, listener));
       reducedMotion.removeEventListener('change', reset);
     };
-  }, []);
+  }, [pathname]);
 }

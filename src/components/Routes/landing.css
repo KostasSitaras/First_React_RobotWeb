@@ -1,0 +1,95 @@
+.landing {
+  --landing-serif: Georgia, 'Times New Roman', serif;
+  --landing-gutter: max(5%, calc((100% - 1420px) / 2));
+}
+
+.landing > [tabindex="-1"]:focus { outline: none; }
+
+.landing > #home,
+.landing-band {
+  min-height: calc(100svh - var(--story-header-height, 5.5rem));
+}
+
+.landing-band {
+  --relief-origin: 90% 42%;
+  --chapter-surface: #1a191a;
+  display: grid;
+  align-content: center;
+  padding: clamp(48px, 7svh, 86px) var(--landing-gutter);
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at var(--relief-origin), #c4806a16, transparent 50%),
+    repeating-radial-gradient(ellipse at var(--relief-origin), transparent 0 43px, #c4806a13 44px 45px, transparent 46px 73px),
+    var(--chapter-surface);
+}
+
+.landing-inner { width: 100%; max-width: 1420px; margin-inline: auto; }
+.landing-kicker { margin-bottom: 14px; color: var(--accent); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.landing-band h2 { font: 400 60px/1.04 var(--landing-serif); }
+.landing-band h2 :is(span, em) { color: var(--accent); }
+.landing-section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.landing-section-head > p { max-width: 25ch; color: var(--muted); line-height: 1.6; }
+
+.landing-about { --relief-origin: 12% 58%; --chapter-surface: #171618; }
+.landing-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+.landing-project { display: grid; grid-template-rows: auto auto auto 1fr auto auto; align-items: start; min-width: 0; }
+.landing-preview { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
+.landing-preview-portfolio { background: #262125; }
+.landing-preview-wordmark { color: #ede2d2; font: 400 124px/.85 var(--landing-serif); }
+.landing-preview-wordmark span { color: var(--accent); font-size: .55em; }
+.landing-preview-caption { position: absolute; right: 14px; bottom: 11px; color: #e4c6b2; font-size: 10px; }
+.landing-preview-property { background: #51332d; }
+.landing-calendar { position: relative; width: 60%; max-width: 300px; border: 1px solid #ede2d24d; border-radius: 6px; background: #231c1b; padding: 12px; }
+.landing-calendar-title { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; color: #ede2d2; font-size: 11px; }
+.landing-calendar-title span:last-child { color: #d2aa98; font-size: 9px; }
+.landing-calendar-grid { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; font-size: 9px; color: #d7c4b7; }
+.landing-calendar-grid span { display: grid; place-items: center; aspect-ratio: 1.35; border: 1px solid #ede2d21c; }
+.landing-calendar-grid span:nth-child(-n+7) { border: 0; color: #d2aa98; }
+.landing-calendar-grid i { position: absolute; height: 12%; border-radius: 3px; background: #c4806a; }
+.landing-calendar-grid i:nth-last-child(3) { width: 38%; top: 44%; left: 15%; }
+.landing-calendar-grid i:nth-last-child(2) { width: 28%; top: 65%; left: 53%; background: #aa6856; }
+.landing-calendar-grid i:nth-last-child(1) { width: 44%; top: 86%; left: 2%; background: #d4ac99; }
+.landing-project-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--accent); font-size: 11px; text-transform: uppercase; margin: 18px 0 8px; }
+.landing-project h3 { font: 400 32px/1.12 var(--landing-serif); }
+.landing-project p { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 55ch; }
+.landing-project-stack { margin-top: 20px; padding-block: 13px; border-block: 1px solid var(--line); color: #d1c3b4; font-size: 12px; }
+.landing-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; }
+.landing-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13px; color: var(--hellenic-text); text-underline-offset: 5px; }
+.landing-link:hover { text-decoration: underline; }
+.landing-link svg { color: var(--accent); flex: 0 0 auto; }
+
+.landing-about-grid, .landing-contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 70px; }
+.landing-about-copy > p, .landing-contact-grid p:not(.landing-kicker) { max-width: 58ch; color: var(--muted); line-height: 1.75; font-size: 16px; }
+.landing-about-copy > p + p, .landing-contact-grid h2 + p { margin-top: 16px; }
+.landing-facts { margin-top: 24px; border-top: 1px solid var(--line); }
+.landing-facts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; border-bottom: 1px solid var(--line); padding-block: 11px; font-size: 13px; }
+.landing-facts dt { color: var(--accent); }
+.landing-facts dd { margin: 0; color: var(--hellenic-text); }
+
+.landing-contact { --relief-origin: 87% 78%; --chapter-surface: #231d1c; }
+.landing-contact-grid { align-items: center; }
+.landing-contact-links { border-top: 1px solid var(--line); }
+.landing-contact-links a { display: grid; grid-template-columns: 19px minmax(0, 1fr) 19px; align-items: center; gap: 13px; min-height: 56px; padding-block: 10px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.landing-contact-links small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.landing-contact-links svg { color: var(--accent); }
+.landing-contact-links a:hover { border-bottom-color: var(--accent); }
+
+@media (max-width: 1023px) {
+  .landing-band { padding-block: 66px; }
+  .landing-band h2 { font-size: 47px; }
+  .landing-about-grid, .landing-contact-grid { gap: 36px; }
+}
+
+@media (max-width: 767px) {
+  .landing { --landing-gutter: 22px; }
+  .landing-band { padding-block: 52px; }
+  .landing-band h2 { font-size: 39px; }
+  .landing-section-head { display: block; margin-bottom: 22px; }
+  .landing-section-head > p { margin-top: 10px; max-width: none; font-size: 14px; }
+  .landing-projects, .landing-about-grid, .landing-contact-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .landing-projects { gap: 32px; }
+  .landing-project h3 { font-size: 29px; }
+  .landing-preview-wordmark { font-size: 92px; }
+  .landing-calendar { width: 66%; padding: 8px; }
+  .landing-calendar-title { margin-bottom: 3px; }
+}

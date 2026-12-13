@@ -29,7 +29,10 @@ export default function usePageReveal(pathname) {
       (entries) => {
         entries.forEach((entry) => {
           if (isStory) {
-            if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
           } else {
             entry.target.classList.toggle('is-visible', entry.isIntersecting);
           }
@@ -42,15 +45,8 @@ export default function usePageReveal(pathname) {
       },
     );
 
-    const exitObserver = isStory ? new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) entry.target.classList.remove('is-visible');
-      });
-    }, { rootMargin: '64px 0px', threshold: 0 }) : null;
-
     const observeElement = (element) => {
       observer.observe(element);
-      exitObserver?.observe(element);
     };
 
     const observeRevealElements = (root = document) => {
@@ -81,7 +77,6 @@ export default function usePageReveal(pathname) {
     return () => {
       mutationObserver.disconnect();
       observer.disconnect();
-      exitObserver?.disconnect();
     };
   }, [pathname]);
 }

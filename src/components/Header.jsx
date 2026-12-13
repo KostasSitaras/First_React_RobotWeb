@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 
 const navigation = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Home', to: '/', anchor: '#home', route: '/' },
+  { label: 'Work', to: '/#work', anchor: '#work', route: '/projects' },
+  { label: 'About', to: '/#about', anchor: '#about', route: '/about' },
+  { label: 'Contact', to: '/#contact', anchor: '#contact', route: '/contact' },
 ];
 
 const Header = () => {
@@ -50,7 +51,11 @@ const Header = () => {
     };
   }, [isOpen]);
 
-  const linkClasses = ({ isActive }) =>
+  const isCurrent = (item) => location.pathname === '/'
+    ? (location.hash || '#home') === item.anchor
+    : location.pathname === item.route;
+
+  const linkClasses = (isActive) =>
     `nav-link text-sm tracking-[0.18em] uppercase ${
       isActive ? 'is-active text-white' : 'text-gray-400 hover:text-white'
     }`;
@@ -87,32 +92,24 @@ const Header = () => {
     }
   };
 
-  const handleNavigation = (event, destination) => {
+  const handleNavigation = (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     closeMenu();
-    if (destination === location.pathname) {
-      event.preventDefault();
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      });
-    }
   };
 
   const cvPath = `${import.meta.env.BASE_URL}Sitaras_Konstantinos_Junior_Software_Engineer_CV.pdf`;
 
   return (
     <header ref={headerRef} className="site-gutter sticky top-0 z-[100] flex w-full items-center justify-between border-b border-white/[0.06] bg-black/95 py-3 md:py-5 lg:py-6">
-      <NavLink to="/" onClick={(event) => handleNavigation(event, '/')} className="brand-link text-xl font-semibold tracking-[0.18em] sm:text-2xl" aria-label="KCODE home">
+      <Link to="/" onClick={handleNavigation} className="brand-link text-xl font-semibold tracking-[0.18em] sm:text-2xl" aria-label="KCODE home">
         KCODE<span className="text-orange-300">.</span>
-      </NavLink>
+      </Link>
 
-      <nav className="hidden items-center gap-7 md:flex lg:gap-9" aria-label="Main navigation">
+      <nav className="primary-navigation hidden items-center md:flex" aria-label="Main navigation">
         {navigation.map((item) => (
-          <NavLink key={item.to} to={item.to} className={linkClasses} onClick={(event) => handleNavigation(event, item.to)}>
+          <Link key={item.to} to={item.to} className={linkClasses(isCurrent(item))} aria-current={isCurrent(item) ? 'location' : undefined} onClick={handleNavigation}>
             {item.label}
-          </NavLink>
+          </Link>
         ))}
       </nav>
 
@@ -140,27 +137,29 @@ const Header = () => {
           className={`inline-block transition-transform duration-200 ${isOpen && !isClosing ? 'rotate-90' : 'rotate-0'}`}
           aria-hidden="true"
         >
-          {isOpen && !isClosing ? '×' : '☰'}
+          {isOpen && !isClosing ? <X size={23} /> : <Menu size={23} />}
         </span>
       </button>
 
       {isOpen && (
         <div
+          inert={isClosing}
           className={`mobile-menu-panel absolute left-4 right-4 top-full z-50 mt-2 rounded-2xl border border-white/10 bg-black p-5 shadow-xl md:hidden ${
             isClosing ? 'is-closing' : ''
           }`}
         >
           <nav id="mobile-navigation" className="flex flex-col gap-2" aria-label="Mobile navigation">
             {navigation.map((item, index) => (
-              <NavLink
+              <Link
                 key={item.to}
                 to={item.to}
-                className={({ isActive }) => `${linkClasses({ isActive })} mobile-menu-item`}
+                className={`${linkClasses(isCurrent(item))} mobile-menu-item`}
+                aria-current={isCurrent(item) ? 'location' : undefined}
                 style={{ animationDelay: `${60 + index * 55}ms` }}
-                onClick={(event) => handleNavigation(event, item.to)}
+                onClick={handleNavigation}
               >
                 {item.label}
-              </NavLink>
+              </Link>
             ))}
             <a
               href={cvPath}

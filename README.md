@@ -30,7 +30,7 @@ A personal portfolio exploring software engineering, thoughtful interfaces, and 
 
 ## Website preview
 
-A look at the **published portfolio** — captured from the live website, rather than development mockups. Open the screenshots to view them at full size.
+A look at the **portfolio release**, captured from the production build. Open the screenshots to view them at full size.
 
 ### First impressions
 
@@ -63,9 +63,7 @@ The goal is to communicate more than a list of technologies. Each project provid
 
 ### A portfolio with a personal identity
 
-The current design direction draws on contemporary Hellenic references: charcoal backgrounds, cream typography, terracotta accents, and classical serif headings. Motion supports the storytelling, while the **KCODE loading intro** establishes the identity at the start of a visit and is designed to play once per browser tab session.
-
-The 3D work remains an evolving study. A liquid-metal experiment is temporary; the intended direction is an original futuristic sculpture inspired by a Caryatid, with concept review before integration. It is not presented as a completed feature of the published site.
+The homepage takes an editorial approach: warm cream backgrounds, oversized condensed typography, terracotta accents, and a compact KS identity card placed beside the main text. Supporting routes use a charcoal palette with cream typography. The **KCODE loading intro** introduces the same visual identity and plays once per browser tab session, with no animation delay for reduced-motion preferences.
 
 ### Content with context
 
@@ -81,6 +79,9 @@ The 3D work remains an evolving study. A liquid-metal experiment is temporary; t
 - Responsive navigation and layouts for desktop and mobile screens.
 - A shared chapter-scroll controller across the main portfolio routes.
 - Section links and project deep links for direct navigation.
+- A clickable KS card linking to the background page and project previews linking to their case studies.
+- Email copying with accessible success and failure feedback.
+- Gentle hover effects, staggered headline reveals, and smooth chapter transitions.
 - Keyboard-oriented navigation, a skip-to-content link, and focus handling.
 - Motion that accounts for `prefers-reduced-motion`.
 - Lazy-loaded secondary routes with a loading status.
@@ -103,7 +104,6 @@ The contact form uses **Web3Forms** without requiring a custom backend. It valid
 | Routing | React Router 7 / `HashRouter` | Client-side navigation on static hosting |
 | Styling | Tailwind CSS 3 + custom CSS | Layout, typography, theme, and responsive styling |
 | Motion | Anime.js 4 + CSS | Intro, reveals, and interaction animation |
-| 3D studies | Three.js | Experimental sculpture rendering |
 | Icons | Lucide React | Interface iconography |
 | Contact | Web3Forms | Browser-to-service form submission |
 | Analytics | Google Analytics 4 | Optional, consent-controlled measurement |
@@ -233,7 +233,7 @@ npm run test:scroll
 
 The Playwright configuration uses installed **Microsoft Edge**, with desktop (`1440 × 900`) and mobile-sized (`390 × 844`) Chromium projects. The mobile project emulates viewport and touch behaviour; it does not replace testing on a physical phone.
 
-The suite starts Vite when needed and covers chapter navigation, section links, keyboard navigation, section URL reloads, touch gestures, detail pages, project links, form focus, reduced motion, and the homepage fallback without JavaScript. It seeds denied analytics consent and does not submit the contact form.
+The suite starts Vite when needed and covers chapter navigation, section links, keyboard navigation, section URL reloads, touch gestures, detail pages, project links, form focus, reduced motion, and the homepage fallback without JavaScript. Additional checks cover clipboard success and failure, intro behaviour across reloads and fresh tabs, unavailable session storage, and SEO metadata before and after JavaScript runs. It seeds denied analytics consent and does not submit the contact form.
 
 For visual changes, also review desktop and mobile layouts, horizontal overflow, keyboard behaviour, and runtime errors. For 3D changes, inspect visible rendering and motion in addition to the automated checks.
 
@@ -255,7 +255,7 @@ A separate workflow provides build checks for the `storytelling-redesign` branch
 
 - Expand completed project case studies with screenshots and implementation detail.
 - Continue developing full-stack work and document the engineering decisions.
-- Refine the original Caryatid-inspired sculpture concept before website integration.
+- Improve search discoverability and review clean URLs or pre-rendering for individual routes.
 - Improve accessibility, performance, and browser regression coverage as the site evolves.
 - Explore a custom domain.
 
@@ -263,7 +263,7 @@ A separate workflow provides build checks for the `storytelling-redesign` branch
 
 This is a personal portfolio, so the biography, résumé, branding, and contact destinations should be replaced when adapting it for another person.
 
-No project-wide software license is currently included in this repository. Third-party dependencies and assets retain their own terms. In particular, the sourced sculpture scan used in the design studies has noncommercial/share-alike terms documented under `design/blender/sources/` in the development workspace; those terms must be reviewed before reusing the asset.
+No project-wide software license is currently included in this repository. Third-party dependencies and assets retain their own terms.
 
 ## Connect
 

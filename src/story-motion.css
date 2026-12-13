@@ -1,5 +1,28 @@
 html.story-motion-enabled {
   scroll-padding-top: var(--story-header-height, 5.5rem);
+  scroll-snap-type: none;
+}
+
+html.story-motion-enabled .portfolio-shell :is(.story-chapter, .selected-work-strip) {
+  scroll-margin-top: 0;
+}
+
+html.story-motion-enabled .portfolio-shell [id^="project-"] { scroll-margin-top: 0; }
+html.story-motion-enabled .portfolio-shell #origin-title { scroll-margin-top: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.story-motion-enabled { scroll-snap-type: none; scroll-behavior: auto; }
+}
+
+.story-hero-side-rule,
+.story-code-lines > span,
+.story-dashboard-heading,
+.story-dashboard-table > span {
+  transform-origin: left center;
+}
+
+.story-hero-title > span {
+  letter-spacing: 0;
 }
 
 .page-shell.chapter-page {
