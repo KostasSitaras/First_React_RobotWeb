@@ -1,0 +1,1 @@
+import{j as e}from"./index-C9OkuvdT.js";function t({children:a,label:s}){return e.jsx("section",{className:"story-chapter page-chapter","aria-label":s,children:e.jsx("div",{className:"w-full",children:a})})}function p({children:a}){return e.jsx("div",{className:"page-shell chapter-page",children:a})}export{p as C,t as a};
