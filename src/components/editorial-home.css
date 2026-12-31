@@ -1,4 +1,14 @@
 /* An editorial cover study, scoped to the homepage. */
+.landing-project-featured { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto; gap: 42px; padding-block: 28px 42px; border-bottom: 1px solid #24231f35; }
+.landing-project-featured .landing-project-content { align-self: center; min-width: 0; }
+.landing-project-featured .landing-preview { aspect-ratio: 1.44; border-radius: 0; background: #e5ddcf; }
+.landing-preview-bill img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.landing-project p.landing-featured-label { color: #a54130; text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: .08em; margin: 0 0 26px; }
+.landing-project-featured .landing-demo-link { color: #a54130; font-weight: 700; }
+.bill-project-preview { position: relative; display: block; align-self: start; border: 1px solid var(--line); overflow: hidden; }
+.bill-project-preview img { width: 100%; height: auto; display: block; }
+.bill-project-preview > span { display: block; padding: 18px; background: #24231f; color: #eee7db; font-size: 13px; }
+@media (max-width: 767px) { .landing-project-featured { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 0; } }
 .portfolio-shell:has(.landing-editorial) { --surface: #eee7db; --surface-raised: #e5ddcf; --hellenic-text: #24231f; --accent: #a54130; --muted: #625e55; --line: #24231f35; background: var(--surface); color: #24231f; color-scheme: light; }
 .portfolio-shell:has(.landing-editorial) > header.site-gutter { background: #eee7db; border-bottom: 1px solid #24231f35; padding-block: 18px; }
 .portfolio-shell:has(.landing-editorial) .brand-link { font-family: Impact, 'Arial Narrow', sans-serif; font-size: 28px; letter-spacing: -.04em; }

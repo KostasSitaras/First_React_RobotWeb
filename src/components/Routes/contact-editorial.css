@@ -1,0 +1,64 @@
+.portfolio-shell:has(.contact-editorial) { --surface: #eee7db; --surface-raised: #e5ddcf; --hellenic-text: #24231f; --accent: #a54130; --muted: #625e55; --line: #24231f35; background: var(--surface); color: #24231f; color-scheme: light; }
+.portfolio-shell:has(.contact-editorial) > header.site-gutter { background: #eee7db; border-bottom: 1px solid var(--line); padding-block: 18px; }
+.portfolio-shell:has(.contact-editorial) .brand-link { font: 28px Impact, 'Arial Narrow', sans-serif; letter-spacing: -.04em; }
+.portfolio-shell:has(.contact-editorial) .primary-navigation { gap: clamp(24px, 5vw, 90px); }
+.portfolio-shell:has(.contact-editorial) .primary-navigation .nav-link { color: #24231f; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.portfolio-shell:has(.contact-editorial) .micro-button { border-radius: 0; background: transparent; color: #24231f; border-color: #24231f; font-size: 11px; text-transform: uppercase; }
+.portfolio-shell:has(.contact-editorial) .mobile-menu-panel { background: #eee7db; }
+.portfolio-shell:has(.contact-editorial) header button { color: #24231f; border-color: #24231f55; }
+.portfolio-shell:has(.contact-editorial) > footer { background: #252621; --hellenic-text: #eee7db; --accent: #e3aa8d; --line: #eee7db35; color: #eee7db; }
+.contact-editorial .chapter-page > .page-chapter:first-child { padding-top: 60px; min-height: auto; }
+.contact-editorial .page-chapter { padding-block: 64px; }
+.contact-kicker { font-size: 10px; text-transform: uppercase; font-weight: 700; letter-spacing: .1em; }
+.contact-editorial h1.contact-title { margin: 35px 0 42px; font: clamp(80px, 12vw, 180px)/.86 Impact, 'Arial Narrow', sans-serif; letter-spacing: -.045em; }
+.contact-title > span { display: block; margin: 12px 0 0 12%; color: #a54130; font: italic 400 clamp(38px, 6.8vw, 100px)/1.1 Georgia, serif; letter-spacing: -.065em; }
+.contact-cover-bottom { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+.contact-cover-bottom > p { max-width: 580px; font-size: 15px; line-height: 1.8; color: #625e55; }
+.contact-availability { display: flex; gap: 9px; align-items: center; font-size: 10px; text-transform: uppercase; }
+.contact-availability i { width: 7px; height: 7px; border-radius: 50%; background: #a54130; flex-shrink: 0; }
+.contact-channels { display: grid; grid-template-columns: 1.4fr 1fr 1fr; margin-top: 40px; border-block: 1px solid #24231f50; }
+.contact-channels a { display: grid; gap: 20px; padding: 22px 24px; border-right: 1px solid #24231f35; transition: background 180ms; min-width: 0; }
+.contact-channels a:first-child { padding-left: 0; }
+.contact-channels a:last-child { border-right: 0; }
+.contact-channels small { font-size: 10px; text-transform: uppercase; color: #625e55; }
+.contact-channels a > span { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; overflow-wrap: anywhere; }
+.contact-channels b { font-size: 20px; font-weight: 400; color: #a54130; }
+.contact-channels a:hover { background: #24231f08; }
+.contact-compose { display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; }
+.contact-editorial .contact-compose h2 { margin: 30px 0; font: clamp(40px, 5.2vw, 76px)/1 Impact, 'Arial Narrow', sans-serif; letter-spacing: -.025em; }
+.contact-compose h2 em { color: #a54130; font: italic 400 .88em/1.25 Georgia, serif; letter-spacing: -.06em; }
+.contact-compose-intro > p:not(.contact-kicker) { max-width: 340px; font-size: 14px; line-height: 1.8; color: #625e55; }
+.contact-compose-mark { display: block; margin-top: 25px; font: 100px/1 Georgia, serif; color: #a54130; }
+.contact-form { border-top: 2px solid #24231f; padding-top: 25px; min-width: 0; }
+.contact-form > div + div { margin-top: 28px; }
+.contact-field-label { display: flex; align-items: baseline; gap: 18px; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+.contact-field-label > span { font-size: 10px; font-weight: 400; color: #a54130; }
+.portfolio-shell .contact-editorial :is(input.contact-field, textarea.contact-field) { display: block; width: 100%; padding: 12px 0; background: transparent; color: #24231f; border: 0; border-bottom: 1px solid #24231f70; border-radius: 0; outline: none; font-size: 16px; line-height: 1.6; transition: border-color 180ms, background 180ms; }
+.portfolio-shell .contact-editorial .contact-field::placeholder { color: #6d675e; }
+.portfolio-shell .contact-editorial .contact-field:focus-visible { border-bottom: 2px solid #a54130; background: #a5413005; outline: 2px solid #a54130; outline-offset: 4px; }
+.portfolio-shell .contact-editorial .contact-field[aria-invalid=true] { border-color: #9e2925; }
+.contact-form textarea { resize: vertical; min-height: 130px; }
+.contact-error { color: #9e2925; font-size: 13px; line-height: 1.6; margin-top: 8px; }
+.contact-count { color: #625e55; font-size: 11px; }
+.contact-submit-row { display: grid; gap: 18px; }
+.contact-submit { display: flex; align-items: center; justify-content: space-between; gap: 30px; width: 100%; min-height: 62px; padding: 17px 23px; background: #24231f; color: #eee7db; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; transition: background 180ms; }
+.contact-submit > span { font-size: 26px; line-height: 1; }
+.contact-submit:hover { background: #a54130; }
+.contact-submit:disabled { opacity: .6; cursor: wait; }
+.contact-status { font-size: 13px; line-height: 1.7; }
+.contact-privacy { margin-top: 18px; color: #625e55; font-size: 11px; line-height: 1.7; }
+.contact-editorial :is(a, button):focus-visible { outline: 2px solid #a54130; outline-offset: 5px; }
+@media (max-width: 767px) {
+ .contact-editorial .chapter-page > .page-chapter:first-child { padding-top: 38px; }
+ .contact-editorial .page-chapter { padding-block: 44px; }
+ .contact-editorial h1.contact-title { font-size: 18vw; margin-block: 32px; }
+ .contact-title > span { font-size: 9vw; margin-left: 4%; }
+ .contact-cover-bottom { align-items: start; flex-direction: column; gap: 20px; }
+ .contact-channels { grid-template-columns: 1fr; margin-top: 30px; }
+ .contact-channels a, .contact-channels a:first-child { padding: 18px 0; border-right: 0; border-bottom: 1px solid #24231f35; gap: 10px; }
+ .contact-channels a:last-child { border-bottom: 0; }
+ .contact-compose { grid-template-columns: 1fr; gap: 35px; }
+ .contact-editorial .contact-compose h2 { font-size: 52px; }
+ .contact-compose-mark { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-editorial :is(a, button, .contact-field) { transition: none; } }

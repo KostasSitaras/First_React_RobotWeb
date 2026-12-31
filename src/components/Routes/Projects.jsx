@@ -37,9 +37,29 @@ const projects = [
     technologies: ['React', 'Node.js', 'Express.js', 'MySQL', 'REST API'],
     type: 'dashboard',
   },
+  {
+    number: '03',
+    title: 'Bill to Form — Ascension Group',
+    status: 'Demo',
+    statement: 'From an electricity bill to a form you can trust and review.',
+    intro: 'A document-to-form application that places the original bill beside editable supply details. The public demo uses synthetic examples and browser memory, with no live AI calls or backend storage.',
+    challenge: 'A mailing address is not always the electricity supply address. Extracted fields need visible evidence and a human check before they become a submission.',
+    approach: 'Build a React and TypeScript review interface, backed locally by FastAPI, Pydantic validation and SQLite. Keep optional model requests on the server, surface warnings beside fields and require explicit confirmation.',
+    takeaway: 'A useful document workflow needs more than extraction: it needs clear evidence, editable values and honest failure states. Real model accuracy and latency have not yet been benchmarked.',
+    technologies: ['React', 'TypeScript', 'FastAPI', 'Pydantic', 'SQLite', 'PDF.js'],
+    repository: 'https://github.com/KostasSitaras/bill-to-form',
+    demo: 'https://kostassitaras.github.io/bill-to-form/',
+    type: 'bill-to-form',
+  },
 ];
 
 const ProjectVisual = ({ type }) => {
+  if (type === 'bill-to-form') return (
+    <a className="bill-project-preview" href="https://kostassitaras.github.io/bill-to-form/" target="_blank" rel="noreferrer" aria-label="Try the Bill to Form live demo">
+      <img src={`${import.meta.env.BASE_URL}images/projects/bill-to-form.jpg`} alt="Bill to Form interface with a synthetic bill preview and editable form" width="1440" height="1000" loading="lazy" />
+      <span>Try the interactive demo ↗</span>
+    </a>
+  );
   if (type === 'dashboard') {
     return (
       <div className="story-project-visual story-dashboard min-h-[320px]" aria-hidden="true">
@@ -84,7 +104,7 @@ const Projects = () => {
   const [searchParams] = useSearchParams();
   const selectedProject = searchParams.get('project');
   useEffect(() => {
-    if (!['1', '2'].includes(selectedProject)) return;
+    if (!['1', '2', '3'].includes(selectedProject)) return;
     const frame = requestAnimationFrame(() => {
       document.getElementById(`project-${selectedProject}`)?.scrollIntoView({ behavior: 'instant', block: 'start' });
     });
@@ -167,7 +187,7 @@ const Projects = () => {
                 <div className="flex flex-wrap gap-5 text-sm">
                   {project.demo && (
                     <a className="story-text-link" href={project.demo} target="_blank" rel="noreferrer">
-                      Live project <span aria-hidden="true">↗</span>
+                      {project.type === 'bill-to-form' ? 'Live demo' : 'Live project'} <span aria-hidden="true">↗</span>
                     </a>
                   )}
                   {project.repository && (

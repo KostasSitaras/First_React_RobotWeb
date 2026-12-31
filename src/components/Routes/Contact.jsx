@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import ChapterPage, { Chapter } from '../ChapterPage';
 import { WEB3FORMS_ACCESS_KEY } from '../../config/contact';
 import { submitContact } from '../../submitContact';
+import './contact-editorial.css';
 
 const initialForm = {
   name: '',
@@ -93,85 +94,37 @@ const Contact = () => {
   };
 
   return (
+    <div className="contact-editorial">
     <ChapterPage>
       <Chapter label="Contact — get in touch">
-        <div data-reveal="up" className="max-w-6xl">
-          <p className="eyebrow">Contact / The next chapter</p>
-          <h1 className="page-title max-w-5xl">
-            Good opportunities usually
-            <span className="block text-gray-500">start with a conversation.</span>
-          </h1>
-          <p className="page-copy max-w-3xl">
-            I am open to junior software engineering, front-end and full-stack opportunities
-            in Thessaloniki or remote. If you have a role, project or idea that could be a good
-            fit, I would be glad to hear about it.
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-3">
-          <div
-            data-reveal="up"
-            className="bg-black p-6 sm:p-7"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <p className="text-xs uppercase tracking-[0.18em] text-gray-500">Email</p>
-            </div>
-            <p className="mt-7 break-all text-base sm:text-lg">kostassitaras1@gmail.com</p>
+        <div className="contact-cover" data-reveal="up">
+          <p className="contact-kicker">Contact / Open to the next chapter</p>
+          <h1 className="contact-title">LET’S TALK<span>something good.</span></h1>
+          <div className="contact-cover-bottom">
+            <p>Have a role, a project or an idea? I’m open to junior software engineering opportunities in Thessaloniki or remotely. Let’s see what we can build together.</p>
+            <span className="contact-availability"><i aria-hidden="true" /> Available for opportunities</span>
           </div>
-
-          <a
-            data-reveal="up"
-            href="https://www.linkedin.com/in/konstantinos-sitaras-731407253/"
-            target="_blank"
-            rel="noreferrer"
-            className="group bg-black p-6 transition hover:bg-white/[0.04] sm:p-7 delay-1"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <p className="text-xs uppercase tracking-[0.18em] text-gray-500">LinkedIn</p>
-              <span className="text-gray-600 transition group-hover:text-orange-200" aria-hidden="true">↗</span>
-            </div>
-            <p className="mt-7 text-base sm:text-lg">Connect professionally</p>
-          </a>
-
-          <a
-            data-reveal="up"
-            href="https://github.com/KostasSitaras"
-            target="_blank"
-            rel="noreferrer"
-            className="group bg-black p-6 transition hover:bg-white/[0.04] sm:p-7 delay-2"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <p className="text-xs uppercase tracking-[0.18em] text-gray-500">GitHub</p>
-              <span className="text-gray-600 transition group-hover:text-orange-200" aria-hidden="true">↗</span>
-            </div>
-            <p className="mt-7 text-base sm:text-lg">Explore my code</p>
-          </a>
+          <div className="contact-channels">
+            <a href="mailto:kostassitaras1@gmail.com"><small>01 / Email</small><span>kostassitaras1@gmail.com <b aria-hidden="true">↗</b></span></a>
+            <a href="https://www.linkedin.com/in/konstantinos-sitaras-731407253/" target="_blank" rel="noreferrer"><small>02 / LinkedIn</small><span>Let’s connect <b aria-hidden="true">↗</b></span></a>
+            <a href="https://github.com/KostasSitaras" target="_blank" rel="noreferrer"><small>03 / GitHub</small><span>Behind the builds <b aria-hidden="true">↗</b></span></a>
+          </div>
         </div>
-
       </Chapter>
       <Chapter label="Send a message">
-        <div
-          className="grid gap-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-16"
-        >
-          <div data-reveal="up">
-            <p className="eyebrow">Send a message</p>
-            <h2 className="text-[clamp(1.75rem,3vw,3.4rem)] font-semibold leading-[1.1] tracking-tight">
-              Tell me what you are building — or who you are looking for.
-            </h2>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-gray-400 sm:text-base">
-              Leave your details and a short message. Send it directly from this page,
-              and I will get back to you by email.
-            </p>
-            <p className="mt-5 text-sm leading-6 text-gray-600">
-              Your name, email and message are sent through Web3Forms to deliver your enquiry.
-            </p>
+        <div className="contact-compose">
+          <div className="contact-compose-intro" data-reveal="up">
+            <p className="contact-kicker">A note, not a formality / 01—03</p>
+            <h2>YOUR NEXT<br />IDEA STARTS<br /><em>right here.</em></h2>
+            <p>Tell me what you’re building, or who you’re looking for. I’ll get back to you by email.</p>
+            <span className="contact-compose-mark" aria-hidden="true">↗</span>
           </div>
 
-          <form data-reveal="up" onSubmit={handleSubmit} noValidate aria-busy={isSending} className="space-y-5">
+          <form data-reveal="up" onSubmit={handleSubmit} noValidate aria-busy={isSending} className="contact-form">
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
             <div>
-              <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-200">
-                Name
+              <label htmlFor="name" className="contact-field-label">
+                <span aria-hidden="true">01</span> Name
               </label>
               <input
                 id="name"
@@ -184,22 +137,20 @@ const Contact = () => {
                 onChange={handleChange}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'name-error' : undefined}
-                className={`w-full rounded-2xl border bg-white/[0.025] px-4 py-3 text-white outline-none transition placeholder:text-gray-600 focus:border-orange-200/60 ${
-                  errors.name ? 'border-red-400/70' : 'border-white/10'
-                }`}
+                className="contact-field"
                 placeholder="Your name"
                 maxLength={80}
               />
               {errors.name && (
-                <p id="name-error" className="mt-2 text-sm text-red-300">
+                <p id="name-error" className="contact-error">
                   {errors.name}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-200">
-                Email
+              <label htmlFor="email" className="contact-field-label">
+                <span aria-hidden="true">02</span> Email
               </label>
               <input
                 id="email"
@@ -215,63 +166,59 @@ const Contact = () => {
                 onChange={handleChange}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'email-error' : undefined}
-                className={`w-full rounded-2xl border bg-white/[0.025] px-4 py-3 text-white outline-none transition placeholder:text-gray-600 focus:border-orange-200/60 ${
-                  errors.email ? 'border-red-400/70' : 'border-white/10'
-                }`}
+                className="contact-field"
                 placeholder="you@example.com"
                 maxLength={120}
               />
               {errors.email && (
-                <p id="email-error" className="mt-2 text-sm text-red-300">
+                <p id="email-error" className="contact-error">
                   {errors.email}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="message" className="mb-2 block text-sm font-medium text-gray-200">
-                Message
+              <label htmlFor="message" className="contact-field-label">
+                <span aria-hidden="true">03</span> Message
               </label>
               <textarea
                 id="message"
                 name="message"
-                rows={7}
+                rows={4}
                 disabled={isSending}
                 required
                 value={formData.message}
                 onChange={handleChange}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'message-error' : undefined}
-                className={`w-full resize-y rounded-2xl border bg-white/[0.025] px-4 py-3 text-white outline-none transition placeholder:text-gray-600 focus:border-orange-200/60 ${
-                  errors.message ? 'border-red-400/70' : 'border-white/10'
-                }`}
+                className="contact-field"
                 placeholder="Tell me a little about the opportunity or project…"
                 maxLength={2000}
               />
               <div className="mt-2 flex items-start justify-between gap-4">
                 <div>
                   {errors.message && (
-                    <p id="message-error" className="text-sm text-red-300">
+                    <p id="message-error" className="contact-error">
                       {errors.message}
                     </p>
                   )}
                 </div>
-                <p className="shrink-0 text-xs text-gray-600">{formData.message.length}/2000</p>
+                <p className="contact-count">{formData.message.length}/2000</p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="contact-submit-row">
               <button
                 type="submit"
                 disabled={isSending}
-                className="micro-button rounded-full bg-white px-6 py-3 text-sm font-medium text-black hover:bg-orange-200 disabled:cursor-wait disabled:opacity-60 sm:text-base"
+                className="contact-submit"
               >
-                {isSending ? 'Sending…' : 'Send message'}
+                {isSending ? 'Sending…' : 'Send message'} <span aria-hidden="true">↗</span>
               </button>
 
               {status && (
                 <p
-                  className={`text-sm ${submitFailed ? 'text-red-300' : 'text-gray-400'}`}
+                  className={`contact-status ${submitFailed ? 'contact-error' : ''}`}
                   role="status"
                   aria-live="polite"
                 >
@@ -279,10 +226,12 @@ const Contact = () => {
                 </p>
               )}
             </div>
+            <p className="contact-privacy">Your name, email and message are sent via Web3Forms to deliver your enquiry.</p>
           </form>
         </div>
       </Chapter>
     </ChapterPage>
+    </div>
   );
 };
 

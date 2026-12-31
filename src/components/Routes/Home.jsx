@@ -1,12 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Briefcase, Check, Code2, Copy, Mail, MessageSquare } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check, Code2, Copy, Mail, MessageSquare } from 'lucide-react';
 import Hero from '../Hero';
 import useHomeMotion from '../../useHomeMotion';
 import '../../story-motion.css';
 import './landing.css';
+import './project-carousel.css';
 
 const projects = [
+  {
+    number: '03',
+    title: 'Bill to Form',
+    category: 'Ascension Group / Document workflow',
+    status: 'Interactive demo',
+    description: 'From an electricity bill to a reviewable form. Inspect the document, check the evidence and edit the details before confirming. The public demo runs on synthetic examples, without live AI calls.',
+    stack: 'React / TypeScript / FastAPI / Pydantic / SQLite',
+    repository: 'https://github.com/KostasSitaras/bill-to-form',
+    demo: 'https://kostassitaras.github.io/bill-to-form/',
+    featured: true,
+  },
   {
     number: '01',
     title: 'KCODE. Portfolio',
@@ -27,6 +39,11 @@ const projects = [
 ];
 
 function ProjectVisual({ number }) {
+  if (number === '03') return (
+    <div className="landing-preview landing-preview-bill" data-reveal="up">
+      <img src={`${import.meta.env.BASE_URL}images/projects/bill-to-form.jpg`} alt="Bill to Form demo showing document upload, a synthetic electricity bill and editable supply details" width="1440" height="1000" loading="lazy" />
+    </div>
+  );
   if (number === '01') {
     return (
       <div className="landing-preview landing-preview-portfolio" data-reveal="up" aria-hidden="true">
@@ -53,6 +70,37 @@ function ProjectVisual({ number }) {
 
 export default function Home() {
   const motionRoot = useHomeMotion();
+  const projectTrack = useRef(null);
+  const [activeProject, setActiveProject] = useState(0);
+  const updateProjectPosition = () => {
+    const track = projectTrack.current;
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    if (track.scrollLeft >= max - 2 && max > 0) {
+      setActiveProject(projects.length - 1);
+      return;
+    }
+    const distances = Array.from(track.children, card => Math.abs(Math.min(card.offsetLeft, max) - track.scrollLeft));
+    setActiveProject(distances.indexOf(Math.min(...distances)));
+  };
+  useEffect(() => {
+    const observer = new ResizeObserver(updateProjectPosition);
+    observer.observe(projectTrack.current);
+    return () => observer.disconnect();
+  }, []);
+  const goToProject = (index) => {
+    const track = projectTrack.current;
+    const step = track.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+    const left = index <= 0 ? 0 : index >= projects.length - 1 ? track.scrollWidth : track.scrollLeft + (index < activeProject ? -step : step);
+    track.scrollTo({ left, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+  const handleProjectKeys = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const index = { ArrowLeft: activeProject - 1, ArrowRight: activeProject + 1, Home: 0, End: projects.length - 1 }[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
+    goToProject(index);
+  };
   const [copyStatus, setCopyStatus] = useState('');
   const copyEmail = async () => {
     try {
@@ -80,13 +128,23 @@ export default function Home() {
             <p>From a personal site to software for everyday operations.</p>
           </div>
 
-          <div className="landing-projects">
+          <div className="project-carousel-toolbar">
+            <p id="project-carousel-help">Explore the builds <span aria-hidden="true">↔</span> Swipe or use the arrows</p>
+            <div className="project-carousel-controls">
+              <span className="project-carousel-count">{String(projects.length).padStart(2, '0')} projects</span>
+              <button type="button" aria-label="Previous project" aria-controls="project-carousel" disabled={activeProject === 0} onClick={() => goToProject(activeProject - 1)}><ArrowLeft size={20} aria-hidden="true" /></button>
+              <button type="button" aria-label="Next project" aria-controls="project-carousel" disabled={activeProject === projects.length - 1} onClick={() => goToProject(activeProject + 1)}><ArrowRight size={20} aria-hidden="true" /></button>
+            </div>
+          </div>
+          <div id="project-carousel" className="landing-projects project-carousel" ref={projectTrack} onScroll={updateProjectPosition} onKeyDown={handleProjectKeys} tabIndex={0} role="region" aria-label="Selected projects" aria-describedby="project-carousel-help">
             {projects.map((project) => (
-              <article className="landing-project" key={project.number}>
-                <Link to={`/projects?project=${Number(project.number)}`} className="landing-preview-link" aria-label={`Open project: ${project.title}`}>
+              <article className={`landing-project ${project.featured ? 'landing-project-featured' : ''}`} key={project.number}>
+                <Link to={`/projects?project=${Number(project.number)}`} className="landing-preview-link project-card-open" aria-label={`Open project: ${project.title}`}>
                   <ProjectVisual number={project.number} />
                   <span className="landing-preview-action" aria-hidden="true">View case study <ArrowUpRight size={18} /></span>
                 </Link>
+                <div className="landing-project-content">
+                {project.featured && <p className="landing-featured-label">Featured build / Try the workflow</p>}
                 <div className="landing-project-meta">
                   <span>{project.category}</span>
                   <span>{project.status}</span>
@@ -98,7 +156,9 @@ export default function Home() {
                   <Link to={`/projects?project=${Number(project.number)}`} className="landing-link" aria-label={`View case study: ${project.title}`}>
                     Case study <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
+                  {project.demo && <a href={project.demo} className="landing-link landing-demo-link" target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
                   {project.repository && <a href={project.repository} className="landing-link" target="_blank" rel="noreferrer">Source code <ArrowUpRight size={16} aria-hidden="true" /></a>}
+                </div>
                 </div>
               </article>
             ))}
