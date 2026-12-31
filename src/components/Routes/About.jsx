@@ -1,4 +1,6 @@
 import ChapterPage, { Chapter } from '../ChapterPage';
+import { Link } from 'react-router-dom';
+import './editorial-pages.css';
 
 const skillGroups = [
   { title: 'Languages', items: ['JavaScript', 'Java', 'Python', 'C', 'SQL'] },
@@ -30,9 +32,10 @@ const chapters = [
 
 const About = () => {
   return (
+    <div className="editorial-page editorial-about">
     <ChapterPage>
       <Chapter label="About — introduction">
-      <div data-reveal="up" className="max-w-6xl">
+      <div data-reveal="up" className="editorial-cover max-w-6xl">
         <p className="eyebrow">About / The longer version</p>
         <h1 className="page-title max-w-5xl">
           The path was not perfectly linear.
@@ -52,9 +55,9 @@ const About = () => {
           <Chapter key={chapter.number} label={chapter.label}>
           <article
             data-reveal="up"
-            className={`grid gap-6 md:grid-cols-[90px_minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-8 delay-${Math.min(index + 1, 4)}`}
+            className={`about-story-row grid gap-6 md:grid-cols-[90px_minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-8 delay-${Math.min(index + 1, 4)}`}
           >
-            <div className="text-xs font-medium uppercase tracking-[0.2em] text-gray-600">
+            <div className="editorial-index text-xs font-medium uppercase tracking-[0.2em] text-gray-600">
               {chapter.number}
             </div>
             <div>
@@ -82,7 +85,7 @@ const About = () => {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="about-toolbox mt-10 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 xl:grid-cols-4">
           {skillGroups.map((group, index) => (
             <article
               key={group.title}
@@ -160,7 +163,9 @@ const About = () => {
           </article>
         </div>
       </Chapter>
+      <div className="editorial-next"><span>The next chapter</span><Link to="/projects">Explore the work <span aria-hidden="true">↗</span></Link><Link to="/contact">Let’s talk <span aria-hidden="true">↗</span></Link></div>
     </ChapterPage>
+    </div>
   );
 };
 

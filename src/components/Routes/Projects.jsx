@@ -1,6 +1,7 @@
 import ChapterPage, { Chapter } from '../ChapterPage';
 import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import './editorial-pages.css';
+import { Link, useSearchParams } from 'react-router-dom';
 
 const projects = [
   {
@@ -111,9 +112,10 @@ const Projects = () => {
     return () => cancelAnimationFrame(frame);
   }, [selectedProject]);
   return (
+    <div className="editorial-page editorial-projects">
     <ChapterPage>
       <Chapter label="Projects — introduction">
-      <div data-reveal="up" className="max-w-6xl">
+      <div data-reveal="up" className="editorial-cover max-w-6xl">
         <p className="eyebrow">Selected work / Case studies</p>
         <h1 className="page-title max-w-5xl">
           I learn fastest when an idea
@@ -123,6 +125,9 @@ const Projects = () => {
           These projects are not here only to show a stack. They show the problem I started
           with, the decisions I made and what each build is teaching me about software.
         </p>
+        <nav className="editorial-project-index" aria-label="Jump to a project">
+          {projects.map(project => <Link key={project.number} to={`/projects?project=${Number(project.number)}`}><span>{project.number}</span>{project.title}<b aria-hidden="true">↗</b></Link>)}
+        </nav>
       </div>
 
       </Chapter>
@@ -131,7 +136,7 @@ const Projects = () => {
         {projects.map((project, index) => (
           <article key={project.title} id={`project-${index + 1}`}>
             <Chapter label={`${project.title} — overview`}>
-            <div data-reveal="up" className={`grid gap-8 lg:grid-cols-[90px_minmax(0,1fr)] lg:gap-10 delay-${Math.min(index + 1, 4)}`}>
+            <div data-reveal="up" className={`project-overview grid gap-8 lg:grid-cols-[90px_minmax(0,1fr)] lg:gap-10 delay-${Math.min(index + 1, 4)}`}>
               <div className="flex items-start justify-between gap-4 lg:block">
                 <span className="text-xs font-medium uppercase tracking-[0.2em] text-gray-600">
                   {project.number}
@@ -157,7 +162,7 @@ const Projects = () => {
             </Chapter>
 
             <Chapter label={`${project.title} — case study`}>
-            <div data-reveal="up" className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:gap-10">
+            <div data-reveal="up" className="project-case-layout grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:gap-10">
               <ProjectVisual type={project.type} />
 
               <div className="grid content-start gap-0">
@@ -203,6 +208,7 @@ const Projects = () => {
         ))}
       </div>
     </ChapterPage>
+    </div>
   );
 };
 
